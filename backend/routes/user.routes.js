@@ -4,6 +4,6 @@ import { updateUserProfileController, userswelcome } from "../controller/user.co
 
 const userRoutes = Router();
 
-userRoutes.get("/", userswelcome)
+userRoutes.get("/", userswelcome);
 userRoutes.put("/profile",handleUpload , updateUserProfileController);
 export default userRoutes;

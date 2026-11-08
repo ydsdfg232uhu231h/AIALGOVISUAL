@@ -4,7 +4,7 @@ export default function useFetcher() {
 
 
     async function sendChatsrequest({ message }) {
-        console.log(message);
+    
         const response = await fetch(`${url}/api/v1/chat/new`, {
             method: "POST",
             headers: {
@@ -29,7 +29,7 @@ export default function useFetcher() {
             method: "GET",
             credentials: "include",
         });
-        console.log(response)
+ 
         if (response.status !== 200) {
             throw new Error("Unable to send chat")
         }
@@ -61,7 +61,7 @@ export default function useFetcher() {
     }
 
     async function logoutuser({ email }) {
-        console.log(email);
+    
         const response = await fetch(`${url}/api/v1/auth/logout`, {
             method: "POST",
             headers: {
