@@ -298,6 +298,7 @@
   background: #ffffff;
   border-color: #16a34a;
   box-shadow: 0 8px 22px rgba(22, 163, 74, 0.16);
+  bottom: 16px;
 }
 
 #p981-callout-header-text { font-size: 10px; color: #86efac; text-transform: uppercase; font-weight: 800; letter-spacing: 0.6px; }
