@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import "./Problem124.css";
 
@@ -15,6 +15,36 @@ export default function Problem124({ stepData }) {
     state = {},
     output
   } = stepData || {};
+
+  useEffect(() => {
+    const applyTheme = () => {
+      const raw = localStorage.getItem("aafps_theme");
+      const theme = raw ? raw.replace(/^"|"$/g, "").trim().toLowerCase() : "dark";
+      const isLight = theme === "light" || theme === "day";
+      const nextTheme = isLight ? "light" : "dark";
+
+      if (document.documentElement.getAttribute("data-theme") !== nextTheme) {
+        document.documentElement.setAttribute("data-theme", nextTheme);
+      }
+      document.documentElement.classList.toggle("light", isLight);
+    };
+
+    applyTheme();
+
+    const handleStorage = (e) => {
+      if (!e.key || e.key === "aafps_theme") {
+        applyTheme();
+      }
+    };
+
+    window.addEventListener("storage", handleStorage);
+    const intervalId = setInterval(applyTheme, 500);
+
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      clearInterval(intervalId);
+    };
+  }, []);
 
   // Cartesian coordinates for a balanced 3-level binary tree: viewBox="0 0 400 240"
   const treeNodes = [
@@ -65,7 +95,7 @@ export default function Problem124({ stepData }) {
         {/* Main Tree Card */}
         <div id="p124-tree-visual-card">
           <div id="p124-tree-card-header">
-            <span id="p124-tree-header-title">Post-Order Traversal & Maximum Path Tree</span>
+            <span id="p124-tree-header-title">Post-Order Traversal &amp; Maximum Path Tree</span>
             <span id="p124-tree-header-sub">Local Arch = val + max(L, 0) + max(R, 0)</span>
           </div>
 

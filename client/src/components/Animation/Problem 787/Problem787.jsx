@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import "./Problem787.css";
 
@@ -13,6 +13,39 @@ export default function Problem787({ stepData }) {
     state = {},
     output
   } = stepData || {};
+
+  const [isLightTheme, setIsLightTheme] = useState(false);
+
+  useEffect(() => {
+    const applyTheme = () => {
+      const raw = localStorage.getItem("aafps_theme");
+      const theme = raw ? raw.replace(/^"|"$/g, "").trim().toLowerCase() : "dark";
+      const isLight = theme === "light" || theme === "day";
+      const nextTheme = isLight ? "light" : "dark";
+
+      if (document.documentElement.getAttribute("data-theme") !== nextTheme) {
+        document.documentElement.setAttribute("data-theme", nextTheme);
+      }
+      document.documentElement.classList.toggle("light", isLight);
+      setIsLightTheme(isLight);
+    };
+
+    applyTheme();
+
+    const handleStorage = (e) => {
+      if (!e.key || e.key === "aafps_theme") {
+        applyTheme();
+      }
+    };
+
+    window.addEventListener("storage", handleStorage);
+    const intervalId = setInterval(applyTheme, 500);
+
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      clearInterval(intervalId);
+    };
+  }, []);
 
   const n = 5;
   const src = 0;
@@ -96,7 +129,7 @@ export default function Problem787({ stepData }) {
                 refY="3"
                 orient="auto"
               >
-                <polygon points="0 0, 8 3, 0 6" fill="#3f3f46" />
+                <polygon points="0 0, 8 3, 0 6" fill={isLightTheme ? "#94a3b8" : "#3f3f46"} />
               </marker>
               <marker
                 id="p787-arrow-active"
@@ -106,7 +139,7 @@ export default function Problem787({ stepData }) {
                 refY="3"
                 orient="auto"
               >
-                <polygon points="0 0, 8 3, 0 6" fill="#22c55e" />
+                <polygon points="0 0, 8 3, 0 6" fill={isLightTheme ? "#16a34a" : "#22c55e"} />
               </marker>
             </defs>
 
@@ -127,7 +160,11 @@ export default function Problem787({ stepData }) {
                     id={`p787-flight-path-${idx}`}
                     d={d}
                     fill="none"
-                    stroke={isShortestPath ? "#22c55e" : "#27272a"}
+                    stroke={
+                      isShortestPath
+                        ? isLightTheme ? "#16a34a" : "#22c55e"
+                        : isLightTheme ? "#cbd5e1" : "#27272a"
+                    }
                     strokeWidth={isShortestPath ? "3" : "1.5"}
                     markerEnd={isShortestPath ? "url(#p787-arrow-active)" : "url(#p787-arrow)"}
                   />
@@ -138,15 +175,23 @@ export default function Problem787({ stepData }) {
                     width="32"
                     height="16"
                     rx="4"
-                    fill="#101014"
-                    stroke={isShortestPath ? "#22c55e" : "#3f3f46"}
+                    fill={isLightTheme ? "#ffffff" : "#101014"}
+                    stroke={
+                      isShortestPath
+                        ? isLightTheme ? "#16a34a" : "#22c55e"
+                        : isLightTheme ? "#cbd5e1" : "#3f3f46"
+                    }
                     strokeWidth="1"
                   />
                   <text
                     id={`p787-flight-text-${idx}`}
                     x={midX}
                     y={midY + 3}
-                    fill={isShortestPath ? "#86efac" : "#a1a1aa"}
+                    fill={
+                      isShortestPath
+                        ? isLightTheme ? "#15803d" : "#86efac"
+                        : isLightTheme ? "#475569" : "#a1a1aa"
+                    }
                     fontSize="9"
                     fontWeight="800"
                     textAnchor="middle"
@@ -189,10 +234,9 @@ export default function Problem787({ stepData }) {
                 <g transform={`rotate(${getPlaneAngle(activeFlight.from, activeFlight.to)})`}>
                   <path
                     d="M 10 0 L -6 -6 L -3 0 L -6 6 Z"
-                    fill="#38bdf8"
-                    stroke="#fff"
+                    fill={isLightTheme ? "#0284c7" : "#38bdf8"}
+                    stroke={isLightTheme ? "#0f172a" : "#fff"}
                     strokeWidth="1"
-                    filter="drop-shadow(0 0 6px rgba(56, 189, 248, 0.8))"
                   />
                 </g>
               </motion.g>
@@ -237,10 +281,9 @@ export default function Problem787({ stepData }) {
                 >
                   <path
                     d="M 12 0 L -7 -7 L -3 0 L -7 7 Z"
-                    fill="#22c55e"
-                    stroke="#fff"
+                    fill={isLightTheme ? "#16a34a" : "#22c55e"}
+                    stroke={isLightTheme ? "#0f172a" : "#fff"}
                     strokeWidth="1.2"
-                    filter="drop-shadow(0 0 8px rgba(34, 197, 94, 0.9))"
                   />
                 </motion.g>
               </motion.g>
@@ -253,6 +296,46 @@ export default function Problem787({ stepData }) {
               const isDst = idx === dst;
               const inFinalRoute = isCompleted && finalRoute.includes(idx);
 
+              const circleFill = isLightTheme
+                ? isSrc
+                  ? "#e0f2fe"
+                  : isDst || inFinalRoute
+                  ? "#dcfce7"
+                  : "#f8fafc"
+                : isSrc
+                ? "#1e3a8a"
+                : isDst
+                ? "#064e3b"
+                : inFinalRoute
+                ? "#14532d"
+                : "#18181b";
+
+              const circleStroke = isLightTheme
+                ? inFinalRoute || isDst
+                  ? "#16a34a"
+                  : isSrc
+                  ? "#0284c7"
+                  : "#94a3b8"
+                : inFinalRoute || isDst
+                ? "#22c55e"
+                : isSrc
+                ? "#38bdf8"
+                : "#52525b";
+
+              const labelFill = isLightTheme
+                ? isSrc
+                  ? "#0369a1"
+                  : isDst || inFinalRoute
+                  ? "#15803d"
+                  : "#64748b"
+                : isSrc
+                ? "#38bdf8"
+                : isDst
+                ? "#86efac"
+                : inFinalRoute
+                ? "#4ade80"
+                : "#71717a";
+
               return (
                 <g key={`p787-city-node-${idx}`} id={`p787-city-node-${idx}`}>
                   <motion.circle
@@ -260,8 +343,8 @@ export default function Problem787({ stepData }) {
                     cx={pos.x}
                     cy={pos.y}
                     r="18"
-                    fill={isSrc ? "#1e3a8a" : isDst ? "#064e3b" : inFinalRoute ? "#14532d" : "#18181b"}
-                    stroke={inFinalRoute || isDst ? "#22c55e" : isSrc ? "#38bdf8" : "#52525b"}
+                    fill={circleFill}
+                    stroke={circleStroke}
                     strokeWidth="2"
                     layout
                     animate={{
@@ -276,7 +359,7 @@ export default function Problem787({ stepData }) {
                     id={`p787-city-text-${idx}`}
                     x={pos.x}
                     y={pos.y + 4}
-                    fill="#fff"
+                    fill={isLightTheme ? "#0f172a" : "#fff"}
                     fontSize="11"
                     fontWeight="800"
                     textAnchor="middle"
@@ -287,7 +370,7 @@ export default function Problem787({ stepData }) {
                     id={`p787-city-label-${idx}`}
                     x={pos.x}
                     y={pos.y - 24}
-                    fill={isSrc ? "#38bdf8" : isDst ? "#86efac" : inFinalRoute ? "#4ade80" : "#71717a"}
+                    fill={labelFill}
                     fontSize="9"
                     fontWeight="800"
                     textAnchor="middle"

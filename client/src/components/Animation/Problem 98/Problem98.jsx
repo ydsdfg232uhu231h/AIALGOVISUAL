@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import "./Problem98.css";
 
@@ -12,6 +12,36 @@ export default function Problem98({ stepData }) {
     treeACompleted = false, // Turns the whole Tree A into finished state
     output
   } = stepData || {};
+
+  useEffect(() => {
+    const applyTheme = () => {
+      const raw = localStorage.getItem("aafps_theme");
+      const theme = raw ? raw.replace(/^"|"$/g, "").trim().toLowerCase() : "dark";
+      const isLight = theme === "light" || theme === "day";
+      const nextTheme = isLight ? "light" : "dark";
+
+      if (document.documentElement.getAttribute("data-theme") !== nextTheme) {
+        document.documentElement.setAttribute("data-theme", nextTheme);
+      }
+      document.documentElement.classList.toggle("light", isLight);
+    };
+
+    applyTheme();
+
+    const handleStorage = (e) => {
+      if (!e.key || e.key === "aafps_theme") {
+        applyTheme();
+      }
+    };
+
+    window.addEventListener("storage", handleStorage);
+    const intervalId = setInterval(applyTheme, 500);
+
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      clearInterval(intervalId);
+    };
+  }, []);
 
   // Valid BST (Tree A): Root 4, Left 2 (Leaves 1, 3), Right 6
   const treeANodes = [
@@ -103,6 +133,7 @@ export default function Problem98({ stepData }) {
               {isPassedInA && (
                 <circle
                   id={`p98-halo-valid-${node.id}`}
+                  data-completed={treeACompleted ? "true" : "false"}
                   cx={node.cx}
                   cy={node.cy}
                   r="25"

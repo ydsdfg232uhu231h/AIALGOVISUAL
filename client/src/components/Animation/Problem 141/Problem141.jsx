@@ -18,6 +18,36 @@ export default function Problem141({ stepData }) {
     output
   } = stepData || {};
 
+  useEffect(() => {
+    const applyTheme = () => {
+      const raw = localStorage.getItem("aafps_theme");
+      const theme = raw ? raw.replace(/^"|"$/g, "").trim().toLowerCase() : "dark";
+      const isLight = theme === "light" || theme === "day";
+      const nextTheme = isLight ? "light" : "dark";
+
+      if (document.documentElement.getAttribute("data-theme") !== nextTheme) {
+        document.documentElement.setAttribute("data-theme", nextTheme);
+      }
+      document.documentElement.classList.toggle("light", isLight);
+    };
+
+    applyTheme();
+
+    const handleStorage = (e) => {
+      if (!e.key || e.key === "aafps_theme") {
+        applyTheme();
+      }
+    };
+
+    window.addEventListener("storage", handleStorage);
+    const intervalId = setInterval(applyTheme, 500);
+
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      clearInterval(intervalId);
+    };
+  }, []);
+
   const isMatched = slowIdx === fastIdx && slowIdx !== null && collision;
 
   // Track coordinates dynamically so the loop curve never detaches
@@ -240,7 +270,7 @@ export default function Problem141({ stepData }) {
         {/* Pointer Position Trace Dashboard */}
         <div id="p141-trace-card">
           <div id="p141-trace-header-bar">
-            <span>Algorithm Mechanics & Relative Distance</span>
+            <span>Algorithm Mechanics &amp; Relative Distance</span>
             <span id="p141-trace-sub">At each step, Fast gains 1 node on Slow until distance reaches 0</span>
           </div>
 

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import "./Problem200.css";
 
@@ -17,6 +17,36 @@ export default function Problem200({ stepData }) {
     activeIsland = null,
     output
   } = stepData || {};
+
+  useEffect(() => {
+    const applyTheme = () => {
+      const raw = localStorage.getItem("aafps_theme");
+      const theme = raw ? raw.replace(/^"|"$/g, "").trim().toLowerCase() : "dark";
+      const isLight = theme === "light" || theme === "day";
+      const nextTheme = isLight ? "light" : "dark";
+
+      if (document.documentElement.getAttribute("data-theme") !== nextTheme) {
+        document.documentElement.setAttribute("data-theme", nextTheme);
+      }
+      document.documentElement.classList.toggle("light", isLight);
+    };
+
+    applyTheme();
+
+    const handleStorage = (e) => {
+      if (!e.key || e.key === "aafps_theme") {
+        applyTheme();
+      }
+    };
+
+    window.addEventListener("storage", handleStorage);
+    const intervalId = setInterval(applyTheme, 500);
+
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      clearInterval(intervalId);
+    };
+  }, []);
 
   const isCellIn = (r, c, list) =>
     Array.isArray(list) && list.some(([row, col]) => row === r && col === c);
@@ -49,7 +79,7 @@ export default function Problem200({ stepData }) {
       <div id="p200-islands-stage">
         <div id="p200-terrain-card">
           <div id="p200-card-header-bar">
-            <span>2D Island Matrix & DFS Sinking</span>
+            <span>2D Island Matrix &amp; DFS Sinking</span>
             <span id="p200-card-sub">Land '1' is flood-filled to '0' to avoid duplicate counting</span>
           </div>
 

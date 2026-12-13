@@ -8,7 +8,7 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  min-height: 640px;
+  min-height: 510px;
   position: relative;
   gap: 20px;
   box-sizing: border-box;
@@ -19,6 +19,14 @@
   color: #e4e4e7;
   font-family: 'Times New Roman', Times, serif;
   user-select: none;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+:root[data-theme="light"] #p268-xor-canvas,
+[data-theme="light"] #p268-xor-canvas,
+.light #p268-xor-canvas {
+  background: #ffffff;
+  color: #0f172a;
 }
 
 /* ============================================================
@@ -49,18 +57,34 @@
   gap: 8px;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
   box-sizing: border-box;
-  transition: all 0.2s ease;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
-#p268-metric-range b {
-  color: #38bdf8;
-  font-weight: 800;
-  font-family: 'Times New Roman', Times, serif;
+:root[data-theme="light"] #p268-metric-range,
+:root[data-theme="light"] #p268-metric-xor-accum,
+:root[data-theme="light"] #p238-metric-active-status,
+:root[data-theme="light"] #p268-metric-active-status,
+.light #p268-metric-range,
+.light #p268-metric-xor-accum,
+.light #p268-metric-active-status {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #475569;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
 }
+
+#p268-metric-range b { color: #38bdf8; font-weight: 800; font-family: 'Times New Roman', Times, serif; }
+:root[data-theme="light"] #p268-metric-range b,
+.light #p268-metric-range b { color: #0284c7; }
 
 #p268-metric-xor-accum {
   border-color: rgba(250, 204, 21, 0.4);
   background: rgba(250, 204, 21, 0.08);
+}
+:root[data-theme="light"] #p268-metric-xor-accum,
+.light #p268-metric-xor-accum {
+  border-color: #eab308;
+  background: #fef9c3;
 }
 
 #p268-metric-xor-accum b {
@@ -69,18 +93,24 @@
   font-weight: 800;
   font-family: 'Times New Roman', Times, serif;
 }
+:root[data-theme="light"] #p268-metric-xor-accum b,
+.light #p268-metric-xor-accum b { color: #854d0e; }
 
 #p268-metric-binary-sub {
   font-size: 12px;
   color: #a1a1aa;
   font-family: 'Times New Roman', Times, serif;
 }
+:root[data-theme="light"] #p268-metric-binary-sub,
+.light #p268-metric-binary-sub { color: #475569; }
 
 #p268-metric-active-status b {
   color: #4ade80;
   font-weight: 800;
   font-family: 'Times New Roman', Times, serif;
 }
+:root[data-theme="light"] #p268-metric-active-status b,
+.light #p268-metric-active-status b { color: #15803d; }
 
 /* ============================================================
    MAIN STAGE & TRACK CARDS
@@ -106,6 +136,16 @@
   gap: 14px;
   box-shadow: 0 12px 34px rgba(0, 0, 0, 0.55);
   box-sizing: border-box;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+:root[data-theme="light"] #p268-track-card-expected,
+:root[data-theme="light"] #p268-track-card-actual,
+.light #p268-track-card-expected,
+.light #p268-track-card-actual {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
 }
 
 #p268-track-card-expected {
@@ -116,6 +156,12 @@
   border-color: #3f3f46;
   background: #121318;
   min-height: 150px;
+}
+
+:root[data-theme="light"] #p268-track-card-actual,
+.light #p268-track-card-actual {
+  border-color: #cbd5e1;
+  background: #f8fafc;
 }
 
 #p268-track-header-expected,
@@ -132,11 +178,26 @@
   border-bottom: 1px dashed #27272a;
 }
 
+:root[data-theme="light"] #p268-track-header-expected,
+:root[data-theme="light"] #p268-track-header-actual,
+.light #p268-track-header-expected,
+.light #p268-track-header-actual {
+  color: #334155;
+  border-bottom-color: #cbd5e1;
+}
+
 #p268-track-hint-expected,
 #p268-track-hint-actual {
   font-size: 12px;
   color: #71717a;
   font-family: 'Times New Roman', Times, serif;
+}
+
+:root[data-theme="light"] #p268-track-hint-expected,
+:root[data-theme="light"] #p268-track-hint-actual,
+.light #p268-track-hint-expected,
+.light #p268-track-hint-actual {
+  color: #64748b;
 }
 
 /* ============================================================
@@ -189,12 +250,24 @@
   background: rgba(56, 189, 248, 0.08);
   color: #e4e4e7;
 }
+:root[data-theme="light"] [id^="p268-expected-box-"][data-box-state="idle"],
+.light [id^="p268-expected-box-"][data-box-state="idle"] {
+  background: #e0f2fe;
+  border-color: #0284c7;
+  color: #0369a1;
+}
 
 /* Actual Array Track Items */
 [id^="p268-actual-box-"][data-box-state="idle"] {
   border: 2px solid #c084fc;
   background: rgba(192, 132, 252, 0.08);
   color: #e4e4e7;
+}
+:root[data-theme="light"] [id^="p268-actual-box-"][data-box-state="idle"],
+.light [id^="p268-actual-box-"][data-box-state="idle"] {
+  background: #f3e8ff;
+  border-color: #9333ea;
+  color: #6b21a8;
 }
 
 /* Active Highlight (Both Tracks) */
@@ -204,6 +277,15 @@
   background: rgba(250, 204, 21, 0.2) !important;
   box-shadow: 0 0 20px rgba(250, 204, 21, 0.6);
   color: #ffffff !important;
+}
+:root[data-theme="light"] [id^="p268-expected-box-"][data-box-state="active"],
+:root[data-theme="light"] [id^="p268-actual-box-"][data-box-state="active"],
+.light [id^="p268-expected-box-"][data-box-state="active"],
+.light [id^="p268-actual-box-"][data-box-state="active"] {
+  background: #fef9c3 !important;
+  border-color: #eab308 !important;
+  box-shadow: none;
+  color: #854d0e !important;
 }
 
 /* Cancelled / XOR'd Out (Both Tracks) */
@@ -215,6 +297,14 @@
   background: #18181b !important;
   color: #71717a !important;
 }
+:root[data-theme="light"] [id^="p268-expected-box-"][data-box-state="cancelled"],
+:root[data-theme="light"] [id^="p268-actual-box-"][data-box-state="cancelled"],
+.light [id^="p268-expected-box-"][data-box-state="cancelled"],
+.light [id^="p268-actual-box-"][data-box-state="cancelled"] {
+  border-color: #94a3b8 !important;
+  background: #f1f5f9 !important;
+  color: #64748b !important;
+}
 
 [id^="p268-cancel-slash-range-"],
 [id^="p268-cancel-slash-actual-"] {
@@ -224,6 +314,12 @@
   font-weight: 900;
   line-height: 1;
 }
+:root[data-theme="light"] [id^="p268-cancel-slash-range-"],
+:root[data-theme="light"] [id^="p268-cancel-slash-actual-"],
+.light [id^="p268-cancel-slash-range-"],
+.light [id^="p268-cancel-slash-actual-"] {
+  color: #dc2626;
+}
 
 [id^="p268-range-slot-sub-"],
 [id^="p268-actual-slot-sub-"] {
@@ -232,6 +328,12 @@
   font-family: 'Times New Roman', Times, serif;
   font-weight: 700;
   white-space: nowrap;
+}
+:root[data-theme="light"] [id^="p268-range-slot-sub-"],
+:root[data-theme="light"] [id^="p268-actual-slot-sub-"],
+.light [id^="p268-range-slot-sub-"],
+.light [id^="p268-actual-slot-sub-"] {
+  color: #64748b;
 }
 
 #p268-pointer-tag-idx,
@@ -245,13 +347,13 @@
   font-family: 'Times New Roman', Times, serif;
 }
 
-#p268-pointer-tag-idx {
-  color: #38bdf8;
-}
+#p268-pointer-tag-idx { color: #38bdf8; }
+#p268-pointer-tag-val { color: #c084fc; }
 
-#p268-pointer-tag-val {
-  color: #c084fc;
-}
+:root[data-theme="light"] #p268-pointer-tag-idx,
+.light #p268-pointer-tag-idx { color: #0284c7; }
+:root[data-theme="light"] #p268-pointer-tag-val,
+.light #p268-pointer-tag-val { color: #7e22ce; }
 
 /* ============================================================
    XOR GATE BANNER
@@ -273,6 +375,12 @@
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
   box-sizing: border-box;
 }
+:root[data-theme="light"] #p268-gate-pill,
+.light #p268-gate-pill {
+  background: #fef9c3;
+  border-color: #eab308;
+  box-shadow: none;
+}
 
 #p268-gate-symbol {
   font-size: 15px;
@@ -280,6 +388,8 @@
   color: #facc15;
   font-family: 'Times New Roman', Times, serif;
 }
+:root[data-theme="light"] #p268-gate-symbol,
+.light #p268-gate-symbol { color: #854d0e; }
 
 #p268-gate-desc {
   font-size: 13px;
@@ -287,6 +397,8 @@
   font-family: 'Times New Roman', Times, serif;
   font-weight: 700;
 }
+:root[data-theme="light"] #p268-gate-desc,
+.light #p268-gate-desc { color: #0f172a; }
 
 /* ============================================================
    RESULT CALLOUT (GREEN ANSWER)
@@ -294,7 +406,6 @@
 #p268-result-callout-box {
   position: absolute;
   bottom: 16px;
- 
   transform: translateX(-50%);
   background: #0f172a;
   border: 2px solid #22c55e;
@@ -306,6 +417,12 @@
   max-width: 90%;
   box-sizing: border-box;
 }
+:root[data-theme="light"] #p268-result-callout-box,
+.light #p268-result-callout-box {
+  background: #ffffff;
+  border-color: #16a34a;
+  box-shadow: 0 8px 22px rgba(22, 163, 74, 0.16);
+}
 
 #p268-callout-header-text {
   font-size: 12px;
@@ -314,6 +431,8 @@
   font-weight: 800;
   letter-spacing: 0.5px;
 }
+:root[data-theme="light"] #p268-callout-header-text,
+.light #p268-callout-header-text { color: #15803d; }
 
 #p268-callout-val-text {
   font-size: 24px;
@@ -322,12 +441,16 @@
   margin: 3px 0;
   font-family: 'Times New Roman', Times, serif;
 }
+:root[data-theme="light"] #p268-callout-val-text,
+.light #p268-callout-val-text { color: #0f172a; }
 
 #p268-callout-detail-text {
   font-size: 13px;
   color: #cbd5e1;
   font-weight: 500;
 }
+:root[data-theme="light"] #p268-callout-detail-text,
+.light #p268-callout-detail-text { color: #475569; }
 
 /* ============================================================
    RESPONSIVE MEDIA QUERIES (PC, LAPTOP, TABLET, MOBILE)
@@ -406,7 +529,7 @@
 
 /* Mobile Screens (<= 480px) */
 @media (max-width: 480px) {
-  #p268-metrics-row {
+  #p268-metrics-bar {
     flex-direction: column;
     width: 100%;
     align-items: stretch;

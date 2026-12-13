@@ -8,7 +8,7 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  min-height: 440px;
+  min-height: 510px;
   position: relative;
   gap: 24px;
   box-sizing: border-box;
@@ -19,6 +19,14 @@
   overflow-y: auto;
   overflow-x: hidden;
   user-select: none;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+:root[data-theme="light"] #p5-palindrome-canvas,
+[data-theme="light"] #p5-palindrome-canvas,
+.light #p5-palindrome-canvas {
+  background: #ffffff;
+  color: #0f172a;
 }
 
 /* ============================================================
@@ -49,6 +57,22 @@
   gap: 6px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   box-sizing: border-box;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+:root[data-theme="light"] #p5-metric-chip-center,
+:root[data-theme="light"] #p5-metric-chip-span,
+:root[data-theme="light"] #p5-metric-chip-best,
+[data-theme="light"] #p5-metric-chip-center,
+[data-theme="light"] #p5-metric-chip-span,
+[data-theme="light"] #p5-metric-chip-best,
+.light #p5-metric-chip-center,
+.light #p5-metric-chip-span,
+.light #p5-metric-chip-best {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #475569;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
 }
 
 #p5-metric-chip-center b,
@@ -68,6 +92,24 @@
 
 #p5-metric-chip-best b {
   color: #4ade80;
+}
+
+:root[data-theme="light"] #p5-metric-chip-center b,
+[data-theme="light"] #p5-metric-chip-center b,
+.light #p5-metric-chip-center b {
+  color: #0284c7;
+}
+
+:root[data-theme="light"] #p5-metric-chip-span b,
+[data-theme="light"] #p5-metric-chip-span b,
+.light #p5-metric-chip-span b {
+  color: #c2410c;
+}
+
+:root[data-theme="light"] #p5-metric-chip-best b,
+[data-theme="light"] #p5-metric-chip-best b,
+.light #p5-metric-chip-best b {
+  color: #16a34a;
 }
 
 /* ============================================================
@@ -130,6 +172,30 @@
   color: #0c0c10;
 }
 
+:root[data-theme="light"] [id^="p5-pointer-tag-l-"],
+[data-theme="light"] [id^="p5-pointer-tag-l-"],
+.light [id^="p5-pointer-tag-l-"] {
+  background: #ea580c;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(234, 88, 12, 0.25);
+}
+
+:root[data-theme="light"] [id^="p5-pointer-tag-origin-"],
+[data-theme="light"] [id^="p5-pointer-tag-origin-"],
+.light [id^="p5-pointer-tag-origin-"] {
+  background: #0284c7;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+}
+
+:root[data-theme="light"] [id^="p5-pointer-tag-r-"],
+[data-theme="light"] [id^="p5-pointer-tag-r-"],
+.light [id^="p5-pointer-tag-r-"] {
+  background: #ca8a04;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(202, 138, 4, 0.25);
+}
+
 /* ============================================================
    BOX NODES & STATES
    ============================================================ */
@@ -145,7 +211,16 @@
   justify-content: center;
   position: relative;
   box-sizing: border-box;
-  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+
+:root[data-theme="light"] [id^="p5-box-node-"],
+[data-theme="light"] [id^="p5-box-node-"],
+.light [id^="p5-box-node-"] {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
 }
 
 [id^="p5-node-val-"] {
@@ -162,9 +237,24 @@
   color: #4ade80 !important;
 }
 
+:root[data-theme="light"] [id^="p5-box-node-"][data-state="span"],
+[data-theme="light"] [id^="p5-box-node-"][data-state="span"],
+.light [id^="p5-box-node-"][data-state="span"] {
+  background: #dcfce7 !important;
+  border-color: #16a34a !important;
+  box-shadow: 0 0 14px rgba(22, 163, 74, 0.22) !important;
+  color: #15803d !important;
+}
+
 /* Center Pivot Origin */
 [id^="p5-box-node-"][data-origin="true"] {
   border-color: #38bdf8 !important;
+}
+
+:root[data-theme="light"] [id^="p5-box-node-"][data-origin="true"],
+[data-theme="light"] [id^="p5-box-node-"][data-origin="true"],
+.light [id^="p5-box-node-"][data-origin="true"] {
+  border-color: #0284c7 !important;
 }
 
 [id^="p5-idx-tag-"] {
@@ -172,6 +262,12 @@
   font-size: 11px;
   color: #71717a;
   font-family: 'Times New Roman', Times, serif;
+}
+
+:root[data-theme="light"] [id^="p5-idx-tag-"],
+[data-theme="light"] [id^="p5-idx-tag-"],
+.light [id^="p5-idx-tag-"] {
+  color: #64748b;
 }
 
 /* ============================================================
@@ -186,6 +282,16 @@
   padding: 6px 14px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
   box-sizing: border-box;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+:root[data-theme="light"] #p5-preview-chip,
+[data-theme="light"] #p5-preview-chip,
+.light #p5-preview-chip {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #475569;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
 }
 
 #p5-preview-chip b {
@@ -193,12 +299,18 @@
   font-family: 'Times New Roman', Times, serif;
 }
 
+:root[data-theme="light"] #p5-preview-chip b,
+[data-theme="light"] #p5-preview-chip b,
+.light #p5-preview-chip b {
+  color: #0284c7;
+}
+
 /* ============================================================
    RESULT CALLOUT (GREEN ANSWER)
    ============================================================ */
 #p5-result-callout-box {
   position: absolute;
-  bottom: 12px;
+  bottom: 16px;
   background: rgba(17, 24, 39, 0.95);
   backdrop-filter: blur(8px);
   border: 1.5px solid #16a34a;
@@ -210,12 +322,26 @@
   max-width: 90%;
 }
 
+:root[data-theme="light"] #p5-result-callout-box,
+[data-theme="light"] #p5-result-callout-box,
+.light #p5-result-callout-box {
+  background: #ffffff;
+  border-color: #16a34a;
+  box-shadow: 0 8px 22px rgba(22, 163, 74, 0.16);
+}
+
 #p5-callout-header-text {
   font-size: 10px;
   color: #86efac;
   text-transform: uppercase;
   font-weight: 800;
   letter-spacing: 0.6px;
+}
+
+:root[data-theme="light"] #p5-callout-header-text,
+[data-theme="light"] #p5-callout-header-text,
+.light #p5-callout-header-text {
+  color: #15803d;
 }
 
 #p5-callout-val-text {
@@ -226,9 +352,21 @@
   font-family: 'Times New Roman', Times, serif;
 }
 
+:root[data-theme="light"] #p5-callout-val-text,
+[data-theme="light"] #p5-callout-val-text,
+.light #p5-callout-val-text {
+  color: #0f172a;
+}
+
 #p5-callout-detail-text {
   font-size: 11px;
   color: #9ca3af;
+}
+
+:root[data-theme="light"] #p5-callout-detail-text,
+[data-theme="light"] #p5-callout-detail-text,
+.light #p5-callout-detail-text {
+  color: #475569;
 }
 
 /* ============================================================

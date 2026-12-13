@@ -8,7 +8,7 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  min-height: 480px;
+  min-height: 510px;
   position: relative;
   gap: 16px;
   box-sizing: border-box;
@@ -19,6 +19,14 @@
   color: #e4e4e7;
   font-family: 'Times New Roman', Times, serif;
   user-select: none;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+:root[data-theme="light"] #p78-subsets-canvas,
+[data-theme="light"] #p78-subsets-canvas,
+.light #p78-subsets-canvas {
+  background: #ffffff;
+  color: #0f172a;
 }
 
 /* ============================================================
@@ -49,6 +57,22 @@
   gap: 6px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   box-sizing: border-box;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+:root[data-theme="light"] #p78-metric-chip-index,
+:root[data-theme="light"] #p78-metric-chip-decision,
+:root[data-theme="light"] #p78-metric-chip-count,
+[data-theme="light"] #p78-metric-chip-index,
+[data-theme="light"] #p78-metric-chip-decision,
+[data-theme="light"] #p78-metric-chip-count,
+.light #p78-metric-chip-index,
+.light #p78-metric-chip-decision,
+.light #p78-metric-chip-count {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #475569;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
 }
 
 #p78-metric-chip-index b {
@@ -66,6 +90,24 @@
   font-family: 'Times New Roman', Times, serif;
 }
 
+:root[data-theme="light"] #p78-metric-chip-index b,
+[data-theme="light"] #p78-metric-chip-index b,
+.light #p78-metric-chip-index b {
+  color: #0284c7;
+}
+
+:root[data-theme="light"] #p78-metric-chip-decision b,
+[data-theme="light"] #p78-metric-chip-decision b,
+.light #p78-metric-chip-decision b {
+  color: #b45309;
+}
+
+:root[data-theme="light"] #p78-metric-chip-count b,
+[data-theme="light"] #p78-metric-chip-count b,
+.light #p78-metric-chip-count b {
+  color: #15803d;
+}
+
 /* ============================================================
    ELEMENTS DECISION TRACK
    ============================================================ */
@@ -81,14 +123,30 @@
   max-width: 95%;
   box-sizing: border-box;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+:root[data-theme="light"] #p78-elements-decision-track,
+[data-theme="light"] #p78-elements-decision-track,
+.light #p78-elements-decision-track {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
 }
 
 #p78-track-title {
   font-size: 11px;
   color: #71717a;
   text-transform: uppercase;
+  padding-bottom: 6%;
   font-weight: 700;
   letter-spacing: 0.5px;
+}
+
+:root[data-theme="light"] #p78-track-title,
+[data-theme="light"] #p78-track-title,
+.light #p78-track-title {
+  color: #475569;
 }
 
 #p78-elements-stream {
@@ -130,6 +188,14 @@
   line-height: 1.2;
 }
 
+:root[data-theme="light"] [id^="p78-pointer-tag-curr-"],
+[data-theme="light"] [id^="p78-pointer-tag-curr-"],
+.light [id^="p78-pointer-tag-curr-"] {
+  background: #0284c7;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+}
+
 [id^="p78-element-card-"] {
   width: 60px;
   height: 60px;
@@ -145,11 +211,24 @@
   box-sizing: border-box;
 }
 
+:root[data-theme="light"] [id^="p78-element-card-"],
+[data-theme="light"] [id^="p78-element-card-"],
+.light [id^="p78-element-card-"] {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
 [id^="p78-elem-val-"] {
   font-size: 18px;
   font-weight: 800;
   color: #ffffff;
   font-family: 'Times New Roman', Times, serif;
+}
+
+:root[data-theme="light"] [id^="p78-elem-val-"],
+[data-theme="light"] [id^="p78-elem-val-"],
+.light [id^="p78-elem-val-"] {
+  color: #0f172a;
 }
 
 [id^="p78-elem-status-"] {
@@ -166,8 +245,22 @@
   box-shadow: 0 0 14px rgba(34, 197, 94, 0.35);
 }
 
+:root[data-theme="light"] [id^="p78-element-card-"][data-status="included"],
+[data-theme="light"] [id^="p78-element-card-"][data-status="included"],
+.light [id^="p78-element-card-"][data-status="included"] {
+  border-color: #16a34a !important;
+  background: #dcfce7 !important;
+  box-shadow: 0 0 10px rgba(22, 163, 74, 0.2) !important;
+}
+
 [id^="p78-element-card-"][data-status="included"] [id^="p78-elem-status-"] {
   color: #86efac;
+}
+
+:root[data-theme="light"] [id^="p78-element-card-"][data-status="included"] [id^="p78-elem-status-"],
+[data-theme="light"] [id^="p78-element-card-"][data-status="included"] [id^="p78-elem-status-"],
+.light [id^="p78-element-card-"][data-status="included"] [id^="p78-elem-status-"] {
+  color: #15803d;
 }
 
 /* Excluded from subset */
@@ -175,14 +268,33 @@
   border-color: #3f3f46;
 }
 
+:root[data-theme="light"] [id^="p78-element-card-"][data-status="excluded"],
+[data-theme="light"] [id^="p78-element-card-"][data-status="excluded"],
+.light [id^="p78-element-card-"][data-status="excluded"] {
+  border-color: #cbd5e1;
+}
+
 [id^="p78-element-card-"][data-status="excluded"] [id^="p78-elem-status-"] {
   color: #71717a;
+}
+
+:root[data-theme="light"] [id^="p78-element-card-"][data-status="excluded"] [id^="p78-elem-status-"],
+[data-theme="light"] [id^="p78-element-card-"][data-status="excluded"] [id^="p78-elem-status-"],
+.light [id^="p78-element-card-"][data-status="excluded"] [id^="p78-elem-status-"] {
+  color: #64748b;
 }
 
 /* Evaluating current index */
 [id^="p78-element-card-"][data-evaluating="true"] {
   border-color: #38bdf8 !important;
   box-shadow: 0 0 16px rgba(56, 189, 248, 0.4);
+}
+
+:root[data-theme="light"] [id^="p78-element-card-"][data-evaluating="true"],
+[data-theme="light"] [id^="p78-element-card-"][data-evaluating="true"],
+.light [id^="p78-element-card-"][data-evaluating="true"] {
+  border-color: #0284c7 !important;
+  box-shadow: 0 0 12px rgba(2, 132, 199, 0.22) !important;
 }
 
 /* ============================================================
@@ -200,6 +312,15 @@
   max-width: 95%;
   box-sizing: border-box;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+:root[data-theme="light"] #p78-active-subset-container,
+[data-theme="light"] #p78-active-subset-container,
+.light #p78-active-subset-container {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
 }
 
 #p78-subset-header {
@@ -212,6 +333,12 @@
   font-weight: 700;
 }
 
+:root[data-theme="light"] #p78-subset-header,
+[data-theme="light"] #p78-subset-header,
+.light #p78-subset-header {
+  color: #475569;
+}
+
 #p78-subset-title {
   letter-spacing: 0.5px;
 }
@@ -219,6 +346,12 @@
 #p78-subset-code {
   color: #38bdf8;
   font-family: 'Times New Roman', Times, serif;
+}
+
+:root[data-theme="light"] #p78-subset-code,
+[data-theme="light"] #p78-subset-code,
+.light #p78-subset-code {
+  color: #0284c7;
 }
 
 #p78-subset-chips-row {
@@ -233,6 +366,12 @@
   color: #52525b;
   font-style: italic;
   font-family: 'Times New Roman', Times, serif;
+}
+
+:root[data-theme="light"] #p78-empty-subset-hint,
+[data-theme="light"] #p78-empty-subset-hint,
+.light #p78-empty-subset-hint {
+  color: #64748b;
 }
 
 [id^="p78-path-chip-"] {
@@ -251,6 +390,14 @@
   flex-shrink: 0;
 }
 
+:root[data-theme="light"] [id^="p78-path-chip-"],
+[data-theme="light"] [id^="p78-path-chip-"],
+.light [id^="p78-path-chip-"] {
+  background: #16a34a;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+}
+
 /* ============================================================
    RESULTS REEL
    ============================================================ */
@@ -266,6 +413,15 @@
   width: 440px;
   box-sizing: border-box;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+:root[data-theme="light"] #p78-results-reel-card,
+[data-theme="light"] #p78-results-reel-card,
+.light #p78-results-reel-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
 }
 
 #p78-reel-header {
@@ -282,11 +438,23 @@
   letter-spacing: 0.5px;
 }
 
+:root[data-theme="light"] #p78-reel-title,
+[data-theme="light"] #p78-reel-title,
+.light #p78-reel-title {
+  color: #475569;
+}
+
 #p78-reel-count {
   font-size: 10px;
   font-weight: 800;
   color: #22c55e;
   font-family: 'Times New Roman', Times, serif;
+}
+
+:root[data-theme="light"] #p78-reel-count,
+[data-theme="light"] #p78-reel-count,
+.light #p78-reel-count {
+  color: #15803d;
 }
 
 #p78-reel-chips-stream {
@@ -310,6 +478,12 @@
   font-family: 'Times New Roman', Times, serif;
 }
 
+:root[data-theme="light"] #p78-reel-empty-text,
+[data-theme="light"] #p78-reel-empty-text,
+.light #p78-reel-empty-text {
+  color: #64748b;
+}
+
 [id^="p78-subset-badge-"] {
   background: #18181b;
   border: 1px solid #22c55e;
@@ -319,6 +493,14 @@
   padding: 2px 7px;
   border-radius: 5px;
   font-family: 'Times New Roman', Times, serif;
+}
+
+:root[data-theme="light"] [id^="p78-subset-badge-"],
+[data-theme="light"] [id^="p78-subset-badge-"],
+.light [id^="p78-subset-badge-"] {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #15803d;
 }
 
 /* ============================================================
@@ -338,12 +520,26 @@
   max-width: 90%;
 }
 
+:root[data-theme="light"] #p78-result-callout-box,
+[data-theme="light"] #p78-result-callout-box,
+.light #p78-result-callout-box {
+  background: #ffffff;
+  border-color: #16a34a;
+  box-shadow: 0 8px 22px rgba(22, 163, 74, 0.16);
+}
+
 #p78-callout-header-text {
   font-size: 10px;
   color: #86efac;
   text-transform: uppercase;
   font-weight: 800;
   letter-spacing: 0.6px;
+}
+
+:root[data-theme="light"] #p78-callout-header-text,
+[data-theme="light"] #p78-callout-header-text,
+.light #p78-callout-header-text {
+  color: #15803d;
 }
 
 #p78-callout-val-text {
@@ -354,9 +550,21 @@
   font-family: 'Times New Roman', Times, serif;
 }
 
+:root[data-theme="light"] #p78-callout-val-text,
+[data-theme="light"] #p78-callout-val-text,
+.light #p78-callout-val-text {
+  color: #166534;
+}
+
 #p78-callout-detail-text {
   font-size: 11px;
   color: #9ca3af;
+}
+
+:root[data-theme="light"] #p78-callout-detail-text,
+[data-theme="light"] #p78-callout-detail-text,
+.light #p78-callout-detail-text {
+  color: #475569;
 }
 
 /* ============================================================

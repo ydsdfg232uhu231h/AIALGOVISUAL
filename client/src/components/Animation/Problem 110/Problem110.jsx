@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import "./Problem110.css";
 
@@ -13,6 +13,36 @@ export default function Problem110({ stepData }) {
     isCompleted = false,
     output
   } = stepData || {};
+
+  useEffect(() => {
+    const applyTheme = () => {
+      const raw = localStorage.getItem("aafps_theme");
+      const theme = raw ? raw.replace(/^"|"$/g, "").trim().toLowerCase() : "dark";
+      const isLight = theme === "light" || theme === "day";
+      const nextTheme = isLight ? "light" : "dark";
+
+      if (document.documentElement.getAttribute("data-theme") !== nextTheme) {
+        document.documentElement.setAttribute("data-theme", nextTheme);
+      }
+      document.documentElement.classList.toggle("light", isLight);
+    };
+
+    applyTheme();
+
+    const handleStorage = (e) => {
+      if (!e.key || e.key === "aafps_theme") {
+        applyTheme();
+      }
+    };
+
+    window.addEventListener("storage", handleStorage);
+    const intervalId = setInterval(applyTheme, 500);
+
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      clearInterval(intervalId);
+    };
+  }, []);
 
   // Standard 3-level tree coordinates: root (1), children (2, 3), leaves (4, 5)
   const treeNodes = [
@@ -33,7 +63,7 @@ export default function Problem110({ stepData }) {
   return (
     <div id="p110-balanced-tree-canvas">
       {/* Top Metrics Row */}
-      <div id="p10-metrics-bar">
+      <div id="p110-metrics-bar">
         <span id="p110-metric-inspecting">
           Visiting: <b>{activeNode !== null ? `Node (${activeNode})` : "None"}</b>
         </span>
@@ -58,7 +88,7 @@ export default function Problem110({ stepData }) {
         {/* Main Tree Card */}
         <div id="p110-tree-card">
           <div id="p110-tree-card-header">
-            <span id="p110-tree-header-title">Binary Tree & Subtree Height Verification</span>
+            <span id="p110-tree-header-title">Binary Tree &amp; Subtree Height Verification</span>
             <span id="p110-tree-header-sub">Invariant: |leftHeight - rightHeight| &le; 1</span>
           </div>
 

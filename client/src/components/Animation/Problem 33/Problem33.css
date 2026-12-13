@@ -8,7 +8,7 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  min-height: 380px;
+  min-height: 510px;
   position: relative;
   gap: 28px;
   box-sizing: border-box;
@@ -19,6 +19,14 @@
   overflow-x: hidden;
   padding: 20px 16px 65px 16px;
   user-select: none;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+:root[data-theme="light"] #p33-rotated-bs-canvas,
+[data-theme="light"] #p33-rotated-bs-canvas,
+.light #p33-rotated-bs-canvas {
+  background: #ffffff;
+  color: #0f172a;
 }
 
 /* ============================================================
@@ -47,11 +55,27 @@
   gap: 6px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   box-sizing: border-box;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+:root[data-theme="light"] [id^="p33-metric-chip-"],
+[data-theme="light"] [id^="p33-metric-chip-"],
+.light [id^="p33-metric-chip-"] {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #475569;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
 }
 
 [id^="p33-metric-chip-"] b {
   color: #ffffff;
   font-family: 'Times New Roman', Times, serif;
+}
+
+:root[data-theme="light"] [id^="p33-metric-chip-"] b,
+[data-theme="light"] [id^="p33-metric-chip-"] b,
+.light [id^="p33-metric-chip-"] b {
+  color: #0f172a;
 }
 
 #p33-metric-chip-target b {
@@ -68,6 +92,30 @@
 
 #p33-metric-chip-sorted b {
   color: #a855f7;
+}
+
+:root[data-theme="light"] #p33-metric-chip-target b,
+[data-theme="light"] #p33-metric-chip-target b,
+.light #p33-metric-chip-target b {
+  color: #b45309;
+}
+
+:root[data-theme="light"] #p33-metric-chip-range b,
+[data-theme="light"] #p33-metric-chip-range b,
+.light #p33-metric-chip-range b {
+  color: #c2410c;
+}
+
+:root[data-theme="light"] #p33-metric-chip-mid b,
+[data-theme="light"] #p33-metric-chip-mid b,
+.light #p33-metric-chip-mid b {
+  color: #0284c7;
+}
+
+:root[data-theme="light"] #p33-metric-chip-sorted b,
+[data-theme="light"] #p33-metric-chip-sorted b,
+.light #p33-metric-chip-sorted b {
+  color: #7e22ce;
 }
 
 /* ============================================================
@@ -132,6 +180,30 @@
   color: #0c0c10;
 }
 
+:root[data-theme="light"] [id^="p33-pointer-tag-low-"],
+[data-theme="light"] [id^="p33-pointer-tag-low-"],
+.light [id^="p33-pointer-tag-low-"] {
+  background: #ea580c;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(234, 88, 12, 0.25);
+}
+
+:root[data-theme="light"] [id^="p33-pointer-tag-mid-"],
+[data-theme="light"] [id^="p33-pointer-tag-mid-"],
+.light [id^="p33-pointer-tag-mid-"] {
+  background: #0284c7;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+}
+
+:root[data-theme="light"] [id^="p33-pointer-tag-high-"],
+[data-theme="light"] [id^="p33-pointer-tag-high-"],
+.light [id^="p33-pointer-tag-high-"] {
+  background: #ca8a04;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(202, 138, 4, 0.25);
+}
+
 /* ============================================================
    ELEMENT BOX BASE & STATES
    ============================================================ */
@@ -147,7 +219,16 @@
   justify-content: center;
   position: relative;
   box-sizing: border-box;
-  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+
+:root[data-theme="light"] [id^="p33-box-node-"],
+[data-theme="light"] [id^="p33-box-node-"],
+.light [id^="p33-box-node-"] {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
 }
 
 [id^="p33-node-val-"] {
@@ -164,12 +245,30 @@
   color: #e0f2fe;
 }
 
+:root[data-theme="light"] [id^="p33-box-node-"][data-state="mid"],
+[data-theme="light"] [id^="p33-box-node-"][data-state="mid"],
+.light [id^="p33-box-node-"][data-state="mid"] {
+  background: #e0f2fe !important;
+  border-color: #0284c7 !important;
+  box-shadow: 0 0 12px rgba(2, 132, 199, 0.22) !important;
+  color: #0369a1 !important;
+}
+
 /* Match Found State */
 [id^="p33-box-node-"][data-state="match"] {
   background: rgba(34, 197, 94, 0.2) !important;
   border-color: #22c55e !important;
   box-shadow: 0 0 16px rgba(34, 197, 94, 0.45);
   color: #4ade80;
+}
+
+:root[data-theme="light"] [id^="p33-box-node-"][data-state="match"],
+[data-theme="light"] [id^="p33-box-node-"][data-state="match"],
+.light [id^="p33-box-node-"][data-state="match"] {
+  background: #dcfce7 !important;
+  border-color: #16a34a !important;
+  box-shadow: 0 0 14px rgba(22, 163, 74, 0.24) !important;
+  color: #15803d !important;
 }
 
 [id^="p33-idx-tag-"] {
@@ -179,12 +278,18 @@
   font-family: 'Times New Roman', Times, serif;
 }
 
+:root[data-theme="light"] [id^="p33-idx-tag-"],
+[data-theme="light"] [id^="p33-idx-tag-"],
+.light [id^="p33-idx-tag-"] {
+  color: #64748b;
+}
+
 /* ============================================================
    RESULT CALLOUT (GREEN ANSWER)
    ============================================================ */
 #p33-result-callout-box {
   position: absolute;
-  bottom: 12px;
+  bottom: 16px;
   background: rgba(17, 24, 39, 0.95);
   backdrop-filter: blur(8px);
   border: 1.5px solid #16a34a;
@@ -196,12 +301,26 @@
   max-width: 90%;
 }
 
+:root[data-theme="light"] #p33-result-callout-box,
+[data-theme="light"] #p33-result-callout-box,
+.light #p33-result-callout-box {
+  background: #ffffff;
+  border-color: #16a34a;
+  box-shadow: 0 8px 22px rgba(22, 163, 74, 0.16);
+}
+
 #p33-callout-header-text {
   font-size: 10px;
   color: #86efac;
   text-transform: uppercase;
   font-weight: 800;
   letter-spacing: 0.6px;
+}
+
+:root[data-theme="light"] #p33-callout-header-text,
+[data-theme="light"] #p33-callout-header-text,
+.light #p33-callout-header-text {
+  color: #15803d;
 }
 
 #p33-callout-val-text {
@@ -212,9 +331,21 @@
   font-family: 'Times New Roman', Times, serif;
 }
 
+:root[data-theme="light"] #p33-callout-val-text,
+[data-theme="light"] #p33-callout-val-text,
+.light #p33-callout-val-text {
+  color: #166534;
+}
+
 #p33-callout-detail-text {
   font-size: 11px;
   color: #9ca3af;
+}
+
+:root[data-theme="light"] #p33-callout-detail-text,
+[data-theme="light"] #p33-callout-detail-text,
+.light #p33-callout-detail-text {
+  color: #475569;
 }
 
 /* ============================================================

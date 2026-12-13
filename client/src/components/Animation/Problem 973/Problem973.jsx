@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import "./Problem973.css";
 
@@ -12,6 +12,39 @@ export default function Problem973({ stepData }) {
     state = {},
     output
   } = stepData || {};
+
+  const [isLightTheme, setIsLightTheme] = useState(false);
+
+  useEffect(() => {
+    const applyTheme = () => {
+      const raw = localStorage.getItem("aafps_theme");
+      const theme = raw ? raw.replace(/^"|"$/g, "").trim().toLowerCase() : "dark";
+      const isLight = theme === "light" || theme === "day";
+      const nextTheme = isLight ? "light" : "dark";
+
+      if (document.documentElement.getAttribute("data-theme") !== nextTheme) {
+        document.documentElement.setAttribute("data-theme", nextTheme);
+      }
+      document.documentElement.classList.toggle("light", isLight);
+      setIsLightTheme(isLight);
+    };
+
+    applyTheme();
+
+    const handleStorage = (e) => {
+      if (!e.key || e.key === "aafps_theme") {
+        applyTheme();
+      }
+    };
+
+    window.addEventListener("storage", handleStorage);
+    const intervalId = setInterval(applyTheme, 500);
+
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      clearInterval(intervalId);
+    };
+  }, []);
 
   const { k = 2 } = state;
   const resSet = new Set(res.map(([x, y]) => `${x},${y}`));
@@ -73,7 +106,12 @@ export default function Problem973({ stepData }) {
           <svg id="p973-radar-plane-svg" viewBox={`0 0 ${width} ${height}`}>
             <defs>
               <pattern id="p973-radarGrid" width="16" height="16" patternUnits="userSpaceOnUse">
-                <path d="M 16 0 L 0 0 0 16" fill="none" stroke="#22232a" strokeWidth="0.8" />
+                <path
+                  d="M 16 0 L 0 0 0 16"
+                  fill="none"
+                  stroke={isLightTheme ? "#e2e8f0" : "#22232a"}
+                  strokeWidth="0.8"
+                />
               </pattern>
             </defs>
             <rect width={width} height={height} fill="url(#p973-radarGrid)" />
@@ -90,7 +128,7 @@ export default function Problem973({ stepData }) {
                   cy={originY}
                   r={ringRadius}
                   fill="none"
-                  stroke="#27272a"
+                  stroke={isLightTheme ? "#cbd5e1" : "#27272a"}
                   strokeDasharray="2,4"
                 />
               );
@@ -103,8 +141,8 @@ export default function Problem973({ stepData }) {
                 cx={originX}
                 cy={originY}
                 r={sweepRadiusPx}
-                fill="rgba(56, 189, 248, 0.08)"
-                stroke="#38bdf8"
+                fill={isLightTheme ? "rgba(2, 132, 199, 0.08)" : "rgba(56, 189, 248, 0.08)"}
+                stroke={isLightTheme ? "#0284c7" : "#38bdf8"}
                 strokeWidth="1.5"
                 strokeDasharray="4,4"
                 initial={{ r: 0 }}
@@ -114,12 +152,32 @@ export default function Problem973({ stepData }) {
             )}
 
             {/* Axes */}
-            <line x1={0} y1={originY} x2={width} y2={originY} stroke="#3f3f46" strokeWidth="1.5" />
-            <line x1={originX} y1={0} x2={originX} y2={height} stroke="#3f3f46" strokeWidth="1.5" />
+            <line
+              x1={0}
+              y1={originY}
+              x2={width}
+              y2={originY}
+              stroke={isLightTheme ? "#94a3b8" : "#3f3f46"}
+              strokeWidth="1.5"
+            />
+            <line
+              x1={originX}
+              y1={0}
+              x2={originX}
+              y2={height}
+              stroke={isLightTheme ? "#94a3b8" : "#3f3f46"}
+              strokeWidth="1.5"
+            />
 
             {/* Center Origin (0,0) */}
-            <circle cx={originX} cy={originY} r="5" fill="#facc15" />
-            <text x={originX + 8} y={originY + 14} fill="#e4e4e7" fontSize="10" fontWeight="700">
+            <circle cx={originX} cy={originY} r="5" fill={isLightTheme ? "#eab308" : "#facc15"} />
+            <text
+              x={originX + 8}
+              y={originY + 14}
+              fill={isLightTheme ? "#0f172a" : "#e4e4e7"}
+              fontSize="10"
+              fontWeight="700"
+            >
               (0,0)
             </text>
 
@@ -131,6 +189,12 @@ export default function Problem973({ stepData }) {
               const isSelected = resSet.has(`${px},${py}`);
               const isActive = activePoint && activePoint[0] === px && activePoint[1] === py;
 
+              const nodeFill = isSelected
+                ? isLightTheme ? "#16a34a" : "#22c55e"
+                : isActive
+                ? isLightTheme ? "#0284c7" : "#38bdf8"
+                : isLightTheme ? "#4f46e5" : "#818cf8";
+
               return (
                 <g key={`p973-point-group-${idx}-${px}-${py}`} id={`p973-point-group-${idx}`}>
                   {/* Distance Vector to Origin */}
@@ -140,7 +204,13 @@ export default function Problem973({ stepData }) {
                     y1={originY}
                     x2={cx}
                     y2={cy}
-                    stroke={isSelected ? "#22c55e" : isActive ? "#38bdf8" : "#52525b"}
+                    stroke={
+                      isSelected
+                        ? isLightTheme ? "#16a34a" : "#22c55e"
+                        : isActive
+                        ? isLightTheme ? "#0284c7" : "#38bdf8"
+                        : isLightTheme ? "#94a3b8" : "#52525b"
+                    }
                     strokeWidth={isSelected ? "2.5" : isActive ? "2" : "1"}
                     strokeDasharray={isSelected ? "none" : "3,3"}
                   />
@@ -152,7 +222,7 @@ export default function Problem973({ stepData }) {
                       cx={cx}
                       cy={cy}
                       r="14"
-                      fill="rgba(34, 197, 94, 0.25)"
+                      fill={isLightTheme ? "rgba(22, 163, 74, 0.2)" : "rgba(34, 197, 94, 0.25)"}
                       initial={{ scale: 0.6 }}
                       animate={{ scale: [1, 1.25, 1] }}
                       transition={{ repeat: Infinity, duration: 1.8 }}
@@ -165,8 +235,8 @@ export default function Problem973({ stepData }) {
                     cx={cx}
                     cy={cy}
                     r={isActive ? 7 : 5.5}
-                    fill={isSelected ? "#22c55e" : isActive ? "#38bdf8" : "#818cf8"}
-                    stroke="#ffffff"
+                    fill={nodeFill}
+                    stroke={isLightTheme ? "#0f172a" : "#ffffff"}
                     strokeWidth="1.5"
                     animate={{ scale: isActive ? 1.2 : 1 }}
                     transition={{ type: "spring", stiffness: 350, damping: 20 }}
@@ -177,7 +247,7 @@ export default function Problem973({ stepData }) {
                     id={`p973-point-coord-text-${idx}`}
                     x={cx + 8}
                     y={cy - 6}
-                    fill="#ffffff"
+                    fill={isLightTheme ? "#0f172a" : "#ffffff"}
                     fontSize="10"
                     fontWeight="800"
                     fontFamily="monospace"
@@ -189,7 +259,7 @@ export default function Problem973({ stepData }) {
                       id={`p973-point-dist-text-${idx}`}
                       x={cx + 8}
                       y={cy + 8}
-                      fill="#a1a1aa"
+                      fill={isLightTheme ? "#475569" : "#a1a1aa"}
                       fontSize="9"
                       fontFamily="monospace"
                     >

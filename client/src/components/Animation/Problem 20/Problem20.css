@@ -8,7 +8,7 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  min-height: 480px;
+  min-height: 510px;
   position: relative;
   gap: 28px;
   box-sizing: border-box;
@@ -19,6 +19,14 @@
   color: #e4e4e7;
   font-family: 'Times New Roman', Times, serif;
   user-select: none;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+:root[data-theme="light"] #p20-canvas-wrapper,
+[data-theme="light"] #p20-canvas-wrapper,
+.light #p20-canvas-wrapper {
+  background: #ffffff;
+  color: #0f172a;
 }
 
 /* ============================================================
@@ -53,11 +61,29 @@
   flex-shrink: 0;
 }
 
+:root[data-theme="light"] [id^="p20-char-chip-"],
+[data-theme="light"] [id^="p20-char-chip-"],
+.light [id^="p20-char-chip-"] {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #334155;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+}
+
 [id^="p20-char-chip-"][data-active="true"] {
   border-color: #ff7324 !important;
   color: #ff7324 !important;
   background: rgba(255, 115, 36, 0.16) !important;
   box-shadow: 0 0 14px rgba(255, 115, 36, 0.4);
+}
+
+:root[data-theme="light"] [id^="p20-char-chip-"][data-active="true"],
+[data-theme="light"] [id^="p20-char-chip-"][data-active="true"],
+.light [id^="p20-char-chip-"][data-active="true"] {
+  border-color: #ea580c !important;
+  color: #c2410c !important;
+  background: #ffedd5 !important;
+  box-shadow: 0 0 12px rgba(234, 88, 12, 0.22) !important;
 }
 
 [id^="p20-char-val-"] {
@@ -89,6 +115,17 @@
   background: rgba(20, 20, 24, 0.5);
   box-shadow: inset 0 -8px 16px rgba(255, 115, 36, 0.08);
   box-sizing: border-box;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+:root[data-theme="light"] #p20-bucket-well,
+[data-theme="light"] #p20-bucket-well,
+.light #p20-bucket-well {
+  border-left-color: #ea580c;
+  border-right-color: #ea580c;
+  border-bottom-color: #ea580c;
+  background: #f8fafc;
+  box-shadow: inset 0 -6px 12px rgba(234, 88, 12, 0.06);
 }
 
 [id^="p20-stack-item-"] {
@@ -106,6 +143,16 @@
   font-family: 'Times New Roman', Times, serif;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
   box-sizing: border-box;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+:root[data-theme="light"] [id^="p20-stack-item-"],
+[data-theme="light"] [id^="p20-stack-item-"],
+.light [id^="p20-stack-item-"] {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
 }
 
 [id^="p20-stack-val-"] {
@@ -121,12 +168,18 @@
   font-family: 'Times New Roman', Times, serif;
 }
 
+:root[data-theme="light"] #p20-bucket-tag,
+[data-theme="light"] #p20-bucket-tag,
+.light #p20-bucket-tag {
+  color: #475569;
+}
+
 /* ============================================================
    RESULT CALLOUT (GREEN ANSWER)
    ============================================================ */
 #p20-result-callout-box {
   position: absolute;
-  bottom: 12px;
+  bottom: 16px;
   background: rgba(17, 24, 39, 0.95);
   backdrop-filter: blur(8px);
   border: 1.5px solid #16a34a;
@@ -138,12 +191,26 @@
   max-width: 90%;
 }
 
+:root[data-theme="light"] #p20-result-callout-box,
+[data-theme="light"] #p20-result-callout-box,
+.light #p20-result-callout-box {
+  background: #ffffff;
+  border-color: #16a34a;
+  box-shadow: 0 8px 22px rgba(22, 163, 74, 0.16);
+}
+
 #p20-callout-header-text {
   font-size: 10px;
   color: #86efac;
   text-transform: uppercase;
   font-weight: 800;
   letter-spacing: 0.6px;
+}
+
+:root[data-theme="light"] #p20-callout-header-text,
+[data-theme="light"] #p20-callout-header-text,
+.light #p20-callout-header-text {
+  color: #15803d;
 }
 
 #p20-callout-val-text {
@@ -154,9 +221,21 @@
   font-family: 'Times New Roman', Times, serif;
 }
 
+:root[data-theme="light"] #p20-callout-val-text,
+[data-theme="light"] #p20-callout-val-text,
+.light #p20-callout-val-text {
+  color: #0f172a;
+}
+
 #p20-callout-detail-text {
   font-size: 11px;
   color: #9ca3af;
+}
+
+:root[data-theme="light"] #p20-callout-detail-text,
+[data-theme="light"] #p20-callout-detail-text,
+.light #p20-callout-detail-text {
+  color: #475569;
 }
 
 /* ============================================================

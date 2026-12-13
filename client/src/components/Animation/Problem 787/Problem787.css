@@ -8,7 +8,7 @@
   justify-content: flex-start;
   width: 100%;
   height: 100%;
-  min-height: 520px;
+  min-height: 510px;
   position: relative;
   gap: 16px;
   box-sizing: border-box;
@@ -20,6 +20,14 @@
   font-family: 'Times New Roman', Times, serif;
   user-select: none;
   -webkit-font-smoothing: antialiased;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+:root[data-theme="light"] #p787-flights-canvas,
+[data-theme="light"] #p787-flights-canvas,
+.light #p787-flights-canvas {
+  background: #ffffff;
+  color: #0f172a;
 }
 
 /* ============================================================
@@ -51,13 +59,36 @@
   gap: 6px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   box-sizing: border-box;
-  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+:root[data-theme="light"] #p787-metric-src,
+:root[data-theme="light"] #p787-metric-dst,
+:root[data-theme="light"] #p787-metric-stops,
+:root[data-theme="light"] #p787-metric-iter,
+.light #p787-metric-src,
+.light #p787-metric-dst,
+.light #p787-metric-stops,
+.light #p787-metric-iter {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #475569;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
 }
 
 #p787-metric-src b { color: #38bdf8; font-family: 'Times New Roman', Times, serif; }
 #p787-metric-dst b { color: #22c55e; font-family: 'Times New Roman', Times, serif; }
 #p787-metric-stops b { color: #facc15; font-family: 'Times New Roman', Times, serif; }
 #p787-metric-iter b { color: #c084fc; font-family: 'Times New Roman', Times, serif; }
+
+:root[data-theme="light"] #p787-metric-src b,
+.light #p787-metric-src b { color: #0284c7; }
+:root[data-theme="light"] #p787-metric-dst b,
+.light #p787-metric-dst b { color: #15803d; }
+:root[data-theme="light"] #p787-metric-stops b,
+.light #p787-metric-stops b { color: #b45309; }
+:root[data-theme="light"] #p787-metric-iter b,
+.light #p787-metric-iter b { color: #7e22ce; }
 
 /* ============================================================
    FLIGHT STAGE
@@ -81,6 +112,14 @@
   padding: 10px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
   box-sizing: border-box;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+:root[data-theme="light"] #p787-flight-map-card,
+.light #p787-flight-map-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
 }
 
 #p787-flight-svg {
@@ -101,6 +140,14 @@
   flex-direction: column;
   gap: 8px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+:root[data-theme="light"] #p787-prices-table-card,
+.light #p787-prices-table-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
 }
 
 #p787-table-title {
@@ -109,6 +156,11 @@
   color: #71717a;
   text-transform: uppercase;
   letter-spacing: 0.6px;
+}
+
+:root[data-theme="light"] #p787-table-title,
+.light #p787-table-title {
+  color: #475569;
 }
 
 #p787-prices-grid {
@@ -132,6 +184,11 @@
   font-family: 'Times New Roman', Times, serif;
 }
 
+:root[data-theme="light"] [id^="p787-col-node-label-"],
+.light [id^="p787-col-node-label-"] {
+  color: #475569;
+}
+
 [id^="p787-price-badge-"] {
   width: 100%;
   height: 38px;
@@ -151,12 +208,25 @@
   border: 1.5px solid #27272a;
   color: #52525b;
 }
+:root[data-theme="light"] [id^="p787-price-badge-"][data-badge-state="inf"],
+.light [id^="p787-price-badge-"][data-badge-state="inf"] {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #64748b;
+}
 
 [id^="p787-price-badge-"][data-badge-state="updated"] {
   background: rgba(34, 197, 94, 0.15);
   border: 1.5px solid #22c55e;
   color: #86efac;
   box-shadow: 0 0 12px rgba(34, 197, 94, 0.25);
+}
+:root[data-theme="light"] [id^="p787-price-badge-"][data-badge-state="updated"],
+.light [id^="p787-price-badge-"][data-badge-state="updated"] {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #15803d;
+  box-shadow: none;
 }
 
 [id^="p787-price-badge-"][data-badge-state="final"] {
@@ -165,6 +235,13 @@
   color: #86efac !important;
   box-shadow: 0 0 16px rgba(34, 197, 94, 0.45) !important;
 }
+:root[data-theme="light"] [id^="p787-price-badge-"][data-badge-state="final"],
+.light [id^="p787-price-badge-"][data-badge-state="final"] {
+  background: #bbf7d0 !important;
+  border-color: #15803d !important;
+  color: #166534 !important;
+  box-shadow: none !important;
+}
 
 /* ============================================================
    RESULT CALLOUT (Elevated Safely Above Playback Controls)
@@ -172,7 +249,6 @@
 #p787-result-callout-box {
   position: absolute;
   bottom: 16px;
- 
   transform: translateX(-50%);
   background: rgba(15, 23, 42, 0.96);
   backdrop-filter: blur(12px);
@@ -185,28 +261,24 @@
   max-width: 90%;
   box-sizing: border-box;
 }
-
-#p787-callout-header-text {
-  font-size: 10px;
-  color: #86efac;
-  text-transform: uppercase;
-  font-weight: 800;
-  letter-spacing: 0.6px;
+:root[data-theme="light"] #p787-result-callout-box,
+.light #p787-result-callout-box {
+  background: #ffffff;
+  border-color: #16a34a;
+  box-shadow: 0 8px 22px rgba(22, 163, 74, 0.16);
 }
 
-#p787-callout-val-text {
-  font-size: 17px;
-  color: #ffffff;
-  font-weight: 900;
-  margin: 2px 0;
-  font-family: 'Times New Roman', Times, serif;
-}
+#p787-callout-header-text { font-size: 10px; color: #86efac; text-transform: uppercase; font-weight: 800; letter-spacing: 0.6px; }
+:root[data-theme="light"] #p787-callout-header-text,
+.light #p787-callout-header-text { color: #15803d; }
 
-#p787-callout-detail-text {
-  font-size: 11px;
-  color: #94a3b8;
-  font-weight: 500;
-}
+#p787-callout-val-text { font-size: 17px; color: #ffffff; font-weight: 900; margin: 2px 0; font-family: 'Times New Roman', Times, serif; }
+:root[data-theme="light"] #p787-callout-val-text,
+.light #p787-callout-val-text { color: #0f172a; }
+
+#p787-callout-detail-text { font-size: 11px; color: #94a3b8; font-weight: 500; }
+:root[data-theme="light"] #p787-callout-detail-text,
+.light #p787-callout-detail-text { color: #475569; }
 
 /* ============================================================
    RESPONSIVE MEDIA QUERIES (PC, LAPTOP, TABLET, MOBILE)
@@ -214,81 +286,26 @@
 
 /* Laptop Screens (<= 1024px) */
 @media (max-width: 1024px) {
-  #p787-flights-stage {
-    max-width: 480px;
-  }
+  #p787-flights-stage { max-width: 480px; }
 }
 
 /* Tablet Screens (<= 768px) */
 @media (max-width: 768px) {
-  #p787-flights-canvas {
-    padding: 14px 10px 95px 10px;
-    gap: 12px;
-  }
-
-  #p787-metrics-bar {
-    gap: 6px;
-  }
-
-  #p787-metric-src,
-  #p787-metric-dst,
-  #p787-metric-stops,
-  #p787-metric-iter {
-    font-size: 11px;
-    padding: 4px 10px;
-  }
-
-  [id^="p787-price-badge-"] {
-    height: 34px;
-    font-size: 13px;
-  }
-
-  #p787-result-callout-box {
-    bottom: 64px;
-    padding: 6px 18px;
-  }
+  #p787-flights-canvas { padding: 14px 10px 95px 10px; gap: 12px; }
+  #p787-metrics-bar { gap: 6px; }
+  #p787-metric-src, #p787-metric-dst, #p787-metric-stops, #p787-metric-iter { font-size: 11px; padding: 4px 10px; }
+  [id^="p787-price-badge-"] { height: 34px; font-size: 13px; }
+  #p787-result-callout-box { bottom: 64px; padding: 6px 18px; }
 }
 
 /* Mobile Screens (<= 480px) */
 @media (max-width: 480px) {
-  #p787-metrics-bar {
-    flex-direction: column;
-    width: 100%;
-    align-items: stretch;
-  }
-
-  #p787-metric-src,
-  #p787-metric-dst,
-  #p787-metric-stops,
-  #p787-metric-iter {
-    justify-content: center;
-    font-size: 10px;
-  }
-
-  #p787-prices-grid {
-    gap: 6px;
-  }
-
-  [id^="p787-price-badge-"] {
-    height: 32px;
-    font-size: 12px;
-    border-radius: 6px;
-  }
-
-  [id^="p787-col-node-label-"] {
-    font-size: 9.5px;
-  }
-
-  #p787-result-callout-box {
-    bottom: 58px;
-    padding: 6px 16px;
-  }
-
-  #p787-callout-val-text {
-    font-size: 15px;
-  }
-
-  #p787-callout-detail-text {
-    font-size: 10px;
-  }
+  #p787-metrics-bar { flex-direction: column; width: 100%; align-items: stretch; }
+  #p787-metric-src, #p787-metric-dst, #p787-metric-stops, #p787-metric-iter { justify-content: center; font-size: 10px; }
+  #p787-prices-grid { gap: 6px; }
+  [id^="p787-price-badge-"] { height: 32px; font-size: 12px; border-radius: 6px; }
+  [id^="p787-col-node-label-"] { font-size: 9.5px; }
+  #p787-result-callout-box { bottom: 58px; padding: 6px 16px; }
+  #p787-callout-val-text { font-size: 15px; }
+  #p787-callout-detail-text { font-size: 10px; }
 }

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import "./Problem1584.css";
 
@@ -19,6 +19,39 @@ export default function Problem1584({ stepData }) {
     state = {},
     output
   } = stepData || {};
+
+  const [isLightTheme, setIsLightTheme] = useState(false);
+
+  useEffect(() => {
+    const applyTheme = () => {
+      const raw = localStorage.getItem("aafps_theme");
+      const theme = raw ? raw.replace(/^"|"$/g, "").trim().toLowerCase() : "dark";
+      const isLight = theme === "light" || theme === "day";
+      const nextTheme = isLight ? "light" : "dark";
+
+      if (document.documentElement.getAttribute("data-theme") !== nextTheme) {
+        document.documentElement.setAttribute("data-theme", nextTheme);
+      }
+      document.documentElement.classList.toggle("light", isLight);
+      setIsLightTheme(isLight);
+    };
+
+    applyTheme();
+
+    const handleStorage = (e) => {
+      if (!e.key || e.key === "aafps_theme") {
+        applyTheme();
+      }
+    };
+
+    window.addEventListener("storage", handleStorage);
+    const intervalId = setInterval(applyTheme, 500);
+
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      clearInterval(intervalId);
+    };
+  }, []);
 
   const { res = 0, edgeCost = null, addedEdge = null } = state;
   const visitedSet = new Set(visited);
@@ -61,7 +94,12 @@ export default function Problem1584({ stepData }) {
         <svg id="p1584-mst-svg" viewBox={`0 0 ${width} ${height}`}>
           <defs>
             <pattern id="p1584-grid8" width="28" height="28" patternUnits="userSpaceOnUse">
-              <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#22232a" strokeWidth="1" />
+              <path
+                d="M 28 0 L 0 0 0 28"
+                fill="none"
+                stroke={isLightTheme ? "#e2e8f0" : "#22232a"}
+                strokeWidth="1"
+              />
             </pattern>
           </defs>
           <rect width={width} height={height} fill="url(#p1584-grid8)" />
@@ -84,7 +122,7 @@ export default function Problem1584({ stepData }) {
                   y1={y1}
                   x2={x2}
                   y2={y2}
-                  stroke="#22c55e"
+                  stroke={isLightTheme ? "#16a34a" : "#22c55e"}
                   strokeWidth="3"
                   strokeLinecap="round"
                   initial={{ pathLength: 0 }}
@@ -98,15 +136,15 @@ export default function Problem1584({ stepData }) {
                   width="22"
                   height="16"
                   rx="4"
-                  fill="#111215"
-                  stroke="#22c55e"
+                  fill={isLightTheme ? "#ffffff" : "#111215"}
+                  stroke={isLightTheme ? "#16a34a" : "#22c55e"}
                   strokeWidth="1"
                 />
                 <text
                   id={`p1584-edge-text-${u}-${v}`}
                   x={(x1 + x2) / 2}
                   y={(y1 + y2) / 2 + 3}
-                  fill="#86efac"
+                  fill={isLightTheme ? "#15803d" : "#86efac"}
                   fontSize="10"
                   fontWeight="800"
                   textAnchor="middle"
@@ -131,7 +169,7 @@ export default function Problem1584({ stepData }) {
                     cx={cx}
                     cy={cy}
                     r="16"
-                    fill="rgba(34, 197, 94, 0.2)"
+                    fill={isLightTheme ? "rgba(22, 163, 74, 0.16)" : "rgba(34, 197, 94, 0.2)"}
                   />
                 )}
                 <motion.circle
@@ -160,7 +198,7 @@ export default function Problem1584({ stepData }) {
                   id={`p1584-pt-coords-${idx}`}
                   x={cx}
                   y={cy - 15}
-                  fill="#71717a"
+                  fill={isLightTheme ? "#475569" : "#71717a"}
                   fontSize="9"
                   fontFamily="monospace"
                   textAnchor="middle"

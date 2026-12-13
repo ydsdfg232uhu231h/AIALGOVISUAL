@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import "./Problem49.css";
 
@@ -12,6 +12,36 @@ export default function Problem49({ stepData }) {
     isCompleted = false,
     output
   } = stepData || {};
+
+  useEffect(() => {
+    const applyTheme = () => {
+      const raw = localStorage.getItem("aafps_theme");
+      const theme = raw ? raw.replace(/^"|"$/g, "").trim().toLowerCase() : "dark";
+      const isLight = theme === "light" || theme === "day";
+      const nextTheme = isLight ? "light" : "dark";
+
+      if (document.documentElement.getAttribute("data-theme") !== nextTheme) {
+        document.documentElement.setAttribute("data-theme", nextTheme);
+      }
+      document.documentElement.classList.toggle("light", isLight);
+    };
+
+    applyTheme();
+
+    const handleStorage = (e) => {
+      if (!e.key || e.key === "aafps_theme") {
+        applyTheme();
+      }
+    };
+
+    window.addEventListener("storage", handleStorage);
+    const intervalId = setInterval(applyTheme, 500);
+
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      clearInterval(intervalId);
+    };
+  }, []);
 
   const groupKeys = Object.keys(groups);
 
@@ -85,16 +115,16 @@ export default function Problem49({ stepData }) {
               <span id="p49-transform-title">2. Character Sorting Engine</span>
               <span id="p49-transform-sub">Generates canonical key</span>
             </div>
-            
+
             <div id="p49-transform-viewport">
               <div id="p49-transform-flow">
                 <div id="p49-transform-box-original">
                   <span id="p49-transform-label-orig">Original</span>
                   <span id="p49-transform-val-orig">{currentWord ? `"${currentWord}"` : "---"}</span>
                 </div>
-                
+
                 <div id="p49-transform-arrow">➔</div>
-                
+
                 <div
                   id="p49-transform-box-sorted"
                   data-active={Boolean(sortedKey) ? "true" : "false"}
@@ -120,7 +150,7 @@ export default function Problem49({ stepData }) {
                 ) : (
                   groupKeys.map((key) => {
                     const isRecentlyUpdated = key === sortedKey && !isCompleted;
-                    
+
                     return (
                       <motion.div
                         key={`p49-bucket-${key}`}
@@ -136,7 +166,7 @@ export default function Problem49({ stepData }) {
                           <AnimatePresence mode="popLayout">
                             {groups[key].map((word, wIdx) => {
                               const isNewWord = isRecentlyUpdated && wIdx === groups[key].length - 1;
-                              
+
                               return (
                                 <motion.div
                                   key={`p49-word-${key}-${word}-${wIdx}`}
